@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'type'
     ];
 
     /**
@@ -46,4 +47,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+      public function product() {
+        return $this->belongsTo(Product::class);
+      }
+
+       public function carts() {
+        return $this->hasMany(Cart::class);
+        }
+
+      public function reviews() {
+        return $this->hasMany(Review::class);
+        }
+    public function orders() {
+     return $this->hasMany(Order::class);   
+    }    
+   
+    public function payments() {
+     return $this->hasMany(Payment::class);   
+    }      
 }
