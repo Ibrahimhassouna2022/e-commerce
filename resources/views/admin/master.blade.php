@@ -21,6 +21,32 @@
     <!-- Custom styles for this template-->
     <link href="{{ asset('adminassets/css/sb-admin-2.min.css') }}" rel="stylesheet">
     @yield('styles')
+    @if (app()->currentLocale() == 'ar')
+        <style>
+            body {
+                direction: rtl;
+                text-align: right;
+            }
+
+            .sidebar {
+                padding: 0;
+            }
+
+            .sidebare .nav-item .nav-link {
+                text-align: right;
+            }
+
+            .sidebare .nav-item .nav-link[data-toggle=collapse]::after {
+                float: left;
+                transform: rotate(180deg);
+            }
+
+            .ml-auto .mx-auto {
+                margin-right: auto !important;
+                margin-left: auto !important;
+            }
+        </style>
+    @endif
 </head>
 
 <body id="page-top">
@@ -46,7 +72,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="index.html">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
+                    <span>{{ __('site.dashboard') }}</span></a>
             </li>
 
             <!-- Divider -->
@@ -57,7 +83,7 @@
                 <a class="nav-link collapsed mb-0" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-fw fa-cog"></i>
-                    <span>Categories</span>
+                    <span>{{ __('site.Categories') }}</span>
                 </a>
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
@@ -75,7 +101,7 @@
                 <a class="nav-link collapsed mb-0" href="#" data-toggle="collapse" data-target="#collapseProduct"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-fw fa-cog"></i>
-                    <span>Products</span>
+                    <span>{{ __('site.Products') }}</span>
                 </a>
                 <div id="collapseProduct" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
@@ -91,7 +117,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="index.html">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Reviews</span></a>
+                    <span>{{ __('site.Reviews') }}</span></a>
             </li>
 
             <!-- Divider Payments -->
@@ -100,7 +126,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="index.html">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Payments</span></a>
+                    <span>{{ __('site.Payments') }}</span></a>
             </li>
 
             <!-- Divider Custamers -->
@@ -109,7 +135,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="index.html">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Custamers</span></a>
+                    <span>{{ __('site.Custamers') }}</span></a>
             </li>
 
             <!-- Divider PromoCodes -->
@@ -120,7 +146,7 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCodes"
                     aria-expanded="true" aria-controls="collapseCodes">
                     <i class="fas fa-fw fa-cog"></i>
-                    <span>PromoCode</span>
+                    <span>{{ __('site.PromoCode') }}</span>
                 </a>
                 <div id="collapseCodes" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
@@ -137,7 +163,7 @@
             <li class="nav-item">
                 <a class="nav-link" href="index.html">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Reviews</span></a>
+                    <span>{{ __('site.Reviews') }}</span></a>
             </li>
 
 
@@ -146,10 +172,10 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTestimonials"
-                    aria-expanded="true" aria-controls="collapseTestimonials">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse"
+                    data-target="#collapseTestimonials" aria-expanded="true" aria-controls="collapseTestimonials">
                     <i class="fas fa-fw fa-cog"></i>
-                    <span>Testimonials</span>
+                    <span>{{ __('site.Testimonials') }}</span>
                 </a>
                 <div id="collapseTestimonials" class="collapse" aria-labelledby="headingTwo"
                     data-parent="#accordionSidebar">
@@ -190,8 +216,8 @@
                     <form
                         class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
                         <div class="input-group">
-                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
-                                aria-label="Search" aria-describedby="basic-addon2">
+                            <input type="text" class="form-control bg-light border-0 small"
+                                placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
                             <div class="input-group-append">
                                 <button class="btn btn-primary" type="button">
                                     <i class="fas fa-search fa-sm"></i>
@@ -226,6 +252,33 @@
                                 </form>
                             </div>
                         </li>
+
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600">
+                                    Languages {{ app()->currentLocale() }}
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                                    <a class="dropdown-item" rel="alternate"class="nav-link"
+                                        hreflang="{{ $localeCode }}"
+                                        href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
+                                        <img width="20"
+                                            src="{{ asset('adminassets/img/' . $properties['flage']) }}"
+                                            alt="">
+                                        {{ $properties['native'] }}
+                                    </a>
+                                @endforeach
+
+                            </div>
+                        </li>
+
+
 
                         <!-- Nav Item - Alerts -->
                         <li class="nav-item dropdown no-arrow mx-1">
@@ -288,9 +341,10 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{Auth::user()->name}}</span>
+                                <span
+                                    class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->name }}</span>
                                 <img class="img-profile rounded-circle"
-                                    src="https://ui-avatars.com/api/?name={{Auth::user()->name}}">
+                                    src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -301,10 +355,10 @@
                                 </a>
 
 
-                                : <a class="dropdown-item" href="{{route('logout')}}"
+                                : <a class="dropdown-item" href="{{ route('logout') }}"
                                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Logout </a>
-                                <form id="logout-form" action="{{route('logout')}}" method="POST"> @csrf </form>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST"> @csrf </form>
                             </div>
                         </li>
 
