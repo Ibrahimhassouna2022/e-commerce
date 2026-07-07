@@ -2,17 +2,26 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Traits\Trans;
+use App\Models\Product;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Category extends Model
 {
-   use HasFactory;
+   use HasFactory,SoftDeletes,Trans;
   
     protected $fillable=[
         'name',
         'image',
         'parent_id',
+        
+    ];
+
+    protected $casts = [
+        'name' => 'array',
     ];
 
     public function parent() {
@@ -22,8 +31,10 @@ class Category extends Model
         return $this->hasMany(Category::class,'parent_id');
         }
 
-     public function products() {
+    public function products() {
         return $this->hasMany(Product::class);
-        }    
+        }  
+
+   
 
 }

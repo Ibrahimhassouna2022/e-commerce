@@ -58,7 +58,7 @@
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('site.index') }}">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href={{ route('site.index') }}>
                 <div class="sidebar-brand-icon ">
                     <i class="fas fa-shopping-cart"></i>
                 </div>
@@ -70,7 +70,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item">
-                <a class="nav-link" href="index.html">
+                <a class="nav-link" href={{ route('admin.index') }}>
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>{{ __('site.dashboard') }}</span></a>
             </li>
@@ -87,8 +87,9 @@
                 </a>
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="buttons.html">All Category</a>
-                        <a class="collapse-item" href="cards.html">Add New</a>
+                        <a class="collapse-item" href="{{route('admin.categories.index')}}">All Category</a>
+                        <a class="collapse-item" href="{{route('admin.categories.create')}}">Add New</a>
+                        <a class="collapse-item" href="{{route('admin.categories.trash')}}">Trash</a>
                     </div>
                 </div>
             </li>
@@ -105,8 +106,10 @@
                 </a>
                 <div id="collapseProduct" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="buttons.html">All Products</a>
-                        <a class="collapse-item" href="cards.html">Add New</a>
+                        <a class="collapse-item" href="{{route('admin.products.index')}}">All Products</a>
+                        <a class="collapse-item" href="{{route('admin.products.create')}}">Add New</a>
+                     <a class="collapse-item" href="{{route('admin.products.trash')}}">Trash</a>  
+                 
                     </div>
                 </div>
             </li>
@@ -254,14 +257,14 @@
                         </li>
 
 
-                        <!-- Nav Item - User Information -->
+                            <!-- Languages -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600">
                                     Languages {{ app()->currentLocale() }}
                             </a>
-                            <!-- Dropdown - User Information -->
+                            <!-- Languages -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
