@@ -1,59 +1,288 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+﻿<p align="center">
+  <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="300" alt="Laravel Logo">
 </p>
 
-## About Laravel
+<h1 align="center">🛒 E-Commerce Platform</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  A full-featured e-commerce platform built with Laravel 12, featuring multi-language support and an integrated AI assistant
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Vite-Latest-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="License">
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 📋 About The Project
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+This is a complete **E-Commerce Platform** built with **Laravel 12**, providing a seamless shopping experience for customers and a powerful admin panel for store managers. Key highlights:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- 🌍 **Multi-language support** via `mcamara/laravel-localization`
+- 🤖 **Built-in AI assistant** powered by `laravel/ai`
+- 🛡️ **Role-based access control** differentiating admins from regular users
+- 🗑️ **Soft Delete** for products and categories with full restore capability
+- 🐳 **Docker-ready** for fast and consistent deployment
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## ✨ Features
 
-### Premium Partners
+### 🧑‍💻 Customer-Facing (Frontend)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Feature | Description |
+|---------|-------------|
+| 🏠 Homepage | Featured products and categories with a hero slider |
+| 🛍️ Shop | Browse all products with pagination |
+| 🔍 Search | Search products by name |
+| 📦 Product Page | Full details, related products and prev/next navigation |
+| ⭐ Reviews | Star ratings and comments (authenticated users only) |
+| 🛒 Shopping Cart | Add to cart with automatic quantity updates |
+| 💳 Checkout | Full checkout page |
+| 🏷️ Categories | Filter products by category |
+| 📞 Contact | Contact us page |
+| ℹ️ About | Store introduction page |
+| 🤖 AI Assistant | Chat with a smart AI assistant tailored for the store |
 
-## Contributing
+### 🔐 Admin Panel
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Feature | Description |
+|---------|-------------|
+| 📊 Dashboard | Admin overview dashboard |
+| 📁 Categories | Create / Edit / Soft-Delete / Restore categories |
+| 📦 Products | Create / Edit / Soft-Delete / Restore products |
+| 🛡️ Route Protection | Middleware blocking regular users from admin routes |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🏗️ Project Structure
 
-## Security Vulnerabilities
+```
+e-commerce/
+├── app/
+│   ├── Ai/
+│   │   ├── Agents/              # AssistantAgent — AI shopping assistant
+│   │   └── Tools/               # AI tool definitions
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/           # AdminController, CategoryController, ProductController
+│   │   │   ├── Auth/            # Authentication controllers
+│   │   │   ├── CartController.php
+│   │   │   ├── HomeController.php
+│   │   │   └── SiteController.php
+│   │   └── Middleware/
+│   │       └── CheckUserType.php    # Protects admin routes
+│   ├── Models/
+│   │   ├── User.php, Product.php, Category.php
+│   │   ├── Cart.php, Order.php, Order_Item.php
+│   │   ├── Payment.php, Review.php
+│   │   ├── PromoCode.php, Testimonial.php
+│   └── Traits/
+├── database/migrations/         # 16 migration files
+├── resources/views/site/        # Frontend Blade views
+├── routes/
+│   ├── web.php                  # Public routes + Auth
+│   └── admin.php                # Admin panel routes
+├── Dockerfile
+└── docker-compose.yml
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 🗄️ Database Schema
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Table | Description |
+|-------|-------------|
+| `users` | Users with a `type` field (`admin` / `user`) |
+| `categories` | Categories with Soft Delete + JSON names for multi-language |
+| `products` | Products with `price`, `sale_price`, and Soft Delete |
+| `carts` | Shopping cart items per user |
+| `orders` | Customer orders |
+| `order_items` | Line items within each order |
+| `payments` | Payment records |
+| `reviews` | Product star ratings and comments |
+| `testimonials` | Customer testimonials |
+| `promo_codes` | Discount and promo codes |
+| `agent_conversations` | AI assistant conversation history |
+
+---
+
+## ⚙️ Requirements
+
+- **PHP** >= 8.2
+- **Composer**
+- **Node.js** and npm
+- **MySQL** >= 8.0 *(or SQLite for local development)*
+- **Docker** *(optional)*
+
+---
+
+## 🚀 Getting Started
+
+### Option 1 — Local Setup
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/Ibrahimhassouna2022/e-commerce.git
+cd e-commerce
+```
+
+**2. Install dependencies**
+```bash
+composer install
+npm install
+```
+
+**3. Configure environment**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+**4. Set up your database in `.env`**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ecommerce
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
+
+**5. Run migrations**
+```bash
+php artisan migrate
+```
+
+**6. Start the development server**
+```bash
+composer run dev
+```
+
+> ✅ App available at: **http://localhost:8000**
+
+---
+
+### Option 2 — Docker 🐳
+
+**1. Make sure Docker is installed on your machine**
+
+**2. Build and start containers**
+```bash
+docker-compose up -d --build
+```
+
+**3. Run migrations inside the container**
+```bash
+docker exec -it laravel_app php artisan migrate
+```
+
+> ✅ App available at: **http://localhost:8080**
+
+**Default Docker services:**
+
+| Service | Port |
+|---------|------|
+| Laravel App (Apache) | `8080` |
+| MySQL 8 | `3306` |
+
+---
+
+## 🤖 AI Assistant Setup
+
+This project uses the `laravel/ai` package to power an intelligent shopping assistant.
+
+Add your AI provider API key to `.env`:
+
+```env
+# OpenAI
+OPENAI_API_KEY=sk-...
+
+# Google Gemini
+GOOGLE_API_KEY=...
+```
+
+The `AssistantAgent` is pre-configured to respond in the user's language and help with product queries, orders, and account information.
+
+---
+
+## 🌍 Multi-Language Support
+
+Powered by `mcamara/laravel-localization`:
+
+- Supported locales are defined in `config/laravellocalization.php`
+- Category names are stored as **JSON** in the database for seamless per-locale translation
+
+---
+
+## 📦 Dependencies
+
+### Backend
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `laravel/framework` | `^12.0` | Core framework |
+| `laravel/ui` | `^4.6` | Authentication scaffolding |
+| `laravel/ai` | `^0.7.2` | AI assistant integration |
+| `mcamara/laravel-localization` | `^2.4` | Multi-language routing |
+| `laravel/tinker` | `^2.10.1` | Interactive REPL |
+
+### Dev Tools
+
+| Tool | Purpose |
+|------|---------|
+| Vite | Asset bundling (CSS / JS) |
+| `laravel/sail` | Docker development environment |
+| `laravel/pint` | PHP code style fixer |
+| `phpunit/phpunit` | Unit and feature testing |
+
+---
+
+## 🔑 Roles and Permissions
+
+| Role | Access Level |
+|------|-------------|
+| **Admin** | Full access to all routes including the `/admin` dashboard |
+| **User** | Browse store, add to cart, write reviews, use AI chat |
+| **Guest** | Browse products and categories only |
+
+> Access control is enforced by `CheckUserType` middleware, which redirects regular users to `/not-allowed` if they attempt to access admin routes.
+
+---
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+composer run test
+
+# Or directly via Artisan
+php artisan test
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Follow these steps:
+
+1. **Fork** the project
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. **Commit** your changes: `git commit -m "feat: add your feature description"`
+4. **Push** to the branch: `git push origin feature/your-feature-name`
+5. Open a **Pull Request**
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<p align="center">Made with ❤️ using <a href="https://laravel.com">Laravel</a></p>
