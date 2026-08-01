@@ -4,6 +4,10 @@
 <head>
 
     <meta charset="utf-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @auth
+        <meta name="user-id" content="{{ Auth::id() }}">
+    @endauth
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
@@ -108,8 +112,8 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('admin.products.index')}}">All Products</a>
                         <a class="collapse-item" href="{{route('admin.products.create')}}">Add New</a>
-                     <a class="collapse-item" href="{{route('admin.products.trash')}}">Trash</a>  
-                 
+                        <a class="collapse-item" href="{{route('admin.products.trash')}}">Trash</a>
+
                     </div>
                 </div>
             </li>
@@ -175,8 +179,8 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse"
-                    data-target="#collapseTestimonials" aria-expanded="true" aria-controls="collapseTestimonials">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTestimonials"
+                    aria-expanded="true" aria-controls="collapseTestimonials">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>{{ __('site.Testimonials') }}</span>
                 </a>
@@ -219,8 +223,8 @@
                     <form
                         class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
                         <div class="input-group">
-                            <input type="text" class="form-control bg-light border-0 small"
-                                placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
+                                aria-label="Search" aria-describedby="basic-addon2">
                             <div class="input-group-append">
                                 <button class="btn btn-primary" type="button">
                                     <i class="fas fa-search fa-sm"></i>
@@ -257,7 +261,7 @@
                         </li>
 
 
-                            <!-- Languages -->
+                        <!-- Languages -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -268,12 +272,9 @@
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                                    <a class="dropdown-item" rel="alternate"class="nav-link"
-                                        hreflang="{{ $localeCode }}"
+                                    <a class="dropdown-item" rel="alternate" class="nav-link" hreflang="{{ $localeCode }}"
                                         href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
-                                        <img width="20"
-                                            src="{{ asset('adminassets/img/' . $properties['flage']) }}"
-                                            alt="">
+                                        <img width="20" src="{{ asset('adminassets/img/' . $properties['flage']) }}" alt="">
                                         {{ $properties['native'] }}
                                     </a>
                                 @endforeach
@@ -284,55 +285,53 @@
 
 
                         <!-- Nav Item - Alerts -->
+                        <!-- Nav Item - Alerts -->
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <i class="fas fa-bell fa-fw"></i>
                                 <!-- Counter - Alerts -->
-                                <span class="badge badge-danger badge-counter">3+</span>
+                                <span class="badge badge-danger badge-counter" id="notifications-count">
+                                    {{ auth()->user()->unreadNotifications->count() }}
+                                </span>
                             </a>
                             <!-- Dropdown - Alerts -->
                             <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="alertsDropdown">
                                 <h6 class="dropdown-header">
-                                    Alerts Center
+                                    مركز الإشعارات
                                 </h6>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-primary">
-                                            <i class="fas fa-file-alt text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 12, 2019</div>
-                                        <span class="font-weight-bold">A new monthly report is ready to
-                                            download!</span>
-                                    </div>
-                                </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-success">
-                                            <i class="fas fa-donate text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 7, 2019</div>
-                                        $290.29 has been deposited into your account!
-                                    </div>
-                                </a>
-                                <a class="dropdown-item d-flex align-items-center" href="#">
-                                    <div class="mr-3">
-                                        <div class="icon-circle bg-warning">
-                                            <i class="fas fa-exclamation-triangle text-white"></i>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="small text-gray-500">December 2, 2019</div>
-                                        Spending Alert: We've noticed unusually high spending for your account.
-                                    </div>
-                                </a>
-                                <a class="dropdown-item text-center small text-gray-500" href="#">Show All
-                                    Alerts</a>
+
+                                <div id="notifications-list">
+                                    @forelse(auth()->user()->unreadNotifications as $notification)
+                                        <a class="dropdown-item d-flex align-items-center"
+                                            href="{{ route('rn', $notification->id) }}">
+                                            <div class="mr-3">
+                                                <div class="icon-circle bg-primary">
+                                                    <i class="fas fa-comment text-white"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="small text-gray-500">
+                                                    {{ $notification->created_at->diffForHumans() }}</div>
+                                                <span class="font-weight-bold">
+                                                    @if(isset($notification->data['user_name']))
+                                                        {{ $notification->data['user_name'] }} تعليق على:
+                                                        {{ is_array($notification->data['product_name'] ?? null)
+                                                            ? ($notification->data['product_name'][app()->getLocale()] ?? reset($notification->data['product_name']))
+                                                            : ($notification->data['product_name'] ?? '') }}
+                                                    @else
+                                                        {{ $notification->data['msg'] ?? 'إشعار جديد' }}
+                                                    @endif
+                                                </span>
+                                            </div>
+                                        </a>
+                                    @empty
+                                        <a class="dropdown-item text-center small text-gray-500" href="#">لا يوجد إشعارات
+                                            جديدة</a>
+                                    @endforelse
+                                </div>
+
                             </div>
                         </li>
 
@@ -429,6 +428,7 @@
 
     <!-- Custom scripts for all pages-->
     <script src="{{ asset('adminassets/js/sb-admin-2.min.js') }}"></script>
+    @vite('resources/js/app.js')
     @yield('scripts')
 </body>
 

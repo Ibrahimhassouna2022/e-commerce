@@ -4,7 +4,6 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class CheckUserType
@@ -14,11 +13,14 @@ class CheckUserType
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string $type = 'admin'): Response
     {
-        if(Auth::user()->type == 'user'){
+        $user = $request->user();
+
+        if (! $user || $user->type !== $type) {
             return redirect('/not-allowed');
         }
+
         return $next($request);
     }
 }

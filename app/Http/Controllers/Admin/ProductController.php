@@ -9,9 +9,6 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\File;
-use App\Action;
-use function PHPUnit\Framework\isEmpty;
 
 class ProductController extends Controller
 {
@@ -20,7 +17,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::orderByDesc('id')->paginate(10);//paginate(10) or simplePaginate(15)
+        $products = Product::orderByDesc('id')->paginate(10); // paginate(10) or simplePaginate(15)
 
         return view('admin.products.index')->with('products', $products);
     }
@@ -32,6 +29,7 @@ class ProductController extends Controller
     {
         $categories = Category::select('id', 'name')->get();
         $users = User::select('id', 'name')->get();
+
         return view('admin.products.create', compact('categories', 'users'));
     }
 
@@ -47,13 +45,12 @@ class ProductController extends Controller
             'category_id' => 'nullable|exists:categories,id',
             'quantity' => 'required',
             'price' => 'required',
-            'sale_price' => 'required',
-            'user_id' => 'required|exists:users,id'
+            'sale_price' => 'nullable',
+            'user_id' => 'required|exists:users,id',
         ]);
 
-       
-         $image = $request->file('image');
-         $imageName = $image? $fileUpload->handleFileUpload(key:'image',path:'uploads/products'):null;
+        $image = $request->file('image');
+        $imageName = $image ? $fileUpload->handleFileUpload(key: 'image', path: 'uploads/products') : null;
 
         // dd($request);
         Product::create([
@@ -67,6 +64,7 @@ class ProductController extends Controller
             'user_id' => $request->user_id,
 
         ]);
+
         return redirect()->route('admin.products.index')->with('msg', 'Product created Successfuly')
             ->with('type', 'success');
     }
@@ -88,6 +86,7 @@ class ProductController extends Controller
         $products = Product::where('id', '!=', $id)->get();
         $categories = Category::all();
         $users = User::all();
+
         return view('admin.products.edit', compact('categories', 'users'))->with('product', $product)
             ->with('products', $products);
     }
@@ -106,25 +105,25 @@ class ProductController extends Controller
             'quantity' => 'required',
             'price' => 'required',
             'sale_price' => 'required',
-            'user_id' => 'required|exists:users,id'
+            'user_id' => 'required|exists:users,id',
         ]);
 
-       
         $product = Product::findOrfail($id);
- 
-         $image = $request->file('image');
-         $imageName = $image? $fileUpload->handleFileUpload(key:'image', path:'uploads/products'):$product->image;
 
+        $image = $request->file('image');
+        $imageName = $image ? $fileUpload->handleFileUpload(key: 'image', path: 'uploads/products') : $product->image;
 
         $product->update(
             [
+                // Translat to json
                 'name' => json_encode([
                     'en' => $request->name_en,
-                    'ar' => $request->name_ar
+                    'ar' => $request->name_ar,
                 ], JSON_UNESCAPED_UNICODE),
+                // Translat to json
                 'content' => json_encode([
                     'en' => $request->content_en,
-                    'ar' => $request->content_ar
+                    'ar' => $request->content_ar,
                 ], JSON_UNESCAPED_UNICODE),
                 'image' => $imageName,
                 'category_id' => $request->category_id,
@@ -134,6 +133,7 @@ class ProductController extends Controller
                 'user_id' => $request->user_id,
             ]
         );
+
         return redirect()->route('admin.products.index')->with('msg', 'Updated Successfully');
 
     }
@@ -141,7 +141,7 @@ class ProductController extends Controller
     public function trash()
     {
 
-        $products = Product::onlyTrashed()->orderByDesc('id')->paginate(10);//paginate(10) or simplePaginate(15)
+        $products = Product::onlyTrashed()->orderByDesc('id')->paginate(10); // paginate(10) or simplePaginate(15)
 
         return view('admin.products.trash', compact('products'));
     }
@@ -150,18 +150,19 @@ class ProductController extends Controller
     {
         $product = Product::withTrashed()->findOrFail($id);
         if ($product->parent_id) {
-        Product::where('parent_id', $id)->update(['parent_id' => null]);
+            Product::where('parent_id', $id)->update(['parent_id' => null]);
         }
-        $product->image?Storage::disk('public')->delete('uploads/products/'.$product->image):null;
-        
+        $product->image ? Storage::disk('public')->delete('uploads/products/'.$product->image) : null;
+
         $product->forceDelete();
 
         return redirect()->back()->with('msg', 'Product Deleted Permanently');
 
-        //  return redirect()->route('posts.trash')->with('msg', 
+        //  return redirect()->route('posts.trash')->with('msg',
         //   'Post deleted  successfully')->with('type','warning');
 
     }
+
     /**
      * Remove the specified resource from storage.
      */
@@ -170,6 +171,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
         $product->delete();
         $posts = Product::orderBYDesc('id')->paginate(10);
+
         return redirect()->route('admin.products.index')->with('msg', 'Categories Deleted Successfuly')
             ->with('type', 'danger');
     }

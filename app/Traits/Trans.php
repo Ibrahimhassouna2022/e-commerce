@@ -1,57 +1,55 @@
 <?php
+
 namespace App\Traits;
+
 use Illuminate\Database\Eloquent\Casts\Attribute;
- 
 
-trait Trans{
- 
-// return name according language app
-public function TransName():Attribute {
-return Attribute::make(
-        get: function () {
-            // Check if name attribute exists and is a valid string
-            $nameData = $this->attributes['name'] ?? null;
-            if (!$nameData || !is_string($nameData)) {
-                return null;
+trait Trans
+{
+    // return name according language app
+    public function TransName(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $name = $this->name; // هون Laravel يرجعه array تلقائياً بسبب الـ cast
+
+                if (! is_array($name)) {
+                    return null;
+                }
+
+                return $name[app()->currentLocale()] ?? null;
             }
+        );
+    }
 
-            // Safely decode the JSON data
-            $decoded = json_decode($nameData, true);
-            if (!is_array($decoded)) {
-                return null;
-            }
+    // return name lang:Arpic
+    public function NameAr(): Attribute
+    {
+        return Attribute::make(get: fn () => $this->name['ar'] ?? null);
+    }
+    // return name lang:English
 
-            // Return the translation or fall back to null
-            return $decoded[app()->currentLocale()] ?? null;
-        }
-    );
-}
- 
-// return name lang:Arpic
-function NameAr() : Attribute {
-    return Attribute::make(get:fn()=>json_decode($this->attributes['name'],true)['ar']??null,);
-}
-// return name lang:English
+    public function NameEn(): Attribute
+    {
+        return Attribute::make(get: fn () => $this->name['en'] ?? null);
+    }
 
-function NameEn():Attribute {
-    return Attribute::make(get:fn()=>json_decode($this->attributes['name'],true)['en']??null,);
-}
-// content 
-// return name according language app
-public function TransContent():Attribute {
-    return
-     Attribute::make(get: fn()=>
-     json_decode($this->attributes['content'], true)[app()->currentLocale()]??null,);
-}
- 
-// return name lang:Arpic
-function contentAr() : Attribute {
-    return Attribute::make(get:fn()=>json_decode($this->attributes['content'],true)['ar']??null,);
-}
-// return name lang:English
+    // content
+    // return name according language app
+    public function TransContent(): Attribute
+    {
+        return Attribute::make(get: fn () => json_decode($this->attributes['content'], true)[app()->currentLocale()] ?? null);
+    }
 
-function contentEn():Attribute {
-    return Attribute::make(get:fn()=>json_decode($this->attributes['content'],true)['en']??null,);
-}
+    // return name lang:Arpic
+    public function contentAr(): Attribute
+    {
+        return Attribute::make(get: fn () => $this->content['ar'] ?? null);
+    }
+    // return name lang:English
 
+    public function contentEn(): Attribute
+    {
+        return Attribute::make(get: fn () => $this->content['en'] ?? null);
+    }
 }
